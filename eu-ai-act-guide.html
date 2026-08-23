@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EU AI Regulation: A Plain-Language Guide &mdash; Vallabha Systems Limited</title>
+  <meta name="description" content="A plain-language guide to what EU law currently expects around AI, as of August 2026 — the EU AI Act, GDPR, transparency duties, postponed high-risk rules, penalties, and a practical checklist.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #1a3a4a;
+      --teal: #226E93;
+      --cyan: #00BAD4;
+      --light-cyan: #e8f8fb;
+      --white: #ffffff;
+      --off-white: #f7f9fa;
+      --charcoal: #212121;
+      --gray: #6b7280;
+      --light-gray: #e5e7eb;
+      --amber-bg: #fff7ed;
+      --amber-border: #fdba74;
+      --amber-text: #9a3412;
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+      --red-text: #991b1b;
+      --green-bg: #f0fdf4;
+      --green-border: #86efac;
+      --green-text: #166534;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--charcoal);
+      line-height: 1.7;
+      background: var(--white);
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(26, 58, 74, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+    .nav-logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.5px;
+    }
+    .nav-logo a { color: inherit; text-decoration: none; }
+    .nav-logo span { color: var(--cyan); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+      padding: 9rem 2rem 4rem;
+    }
+    .hero-inner { max-width: 900px; margin: 0 auto; }
+    .hero .kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .hero h1 strong { font-weight: 700; }
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 720px;
+    }
+    .hero .updated {
+      display: inline-block;
+      margin-top: 1.5rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.9);
+      font-size: 0.85rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    /* ── Article layout ── */
+    .article { max-width: 900px; margin: 0 auto; padding: 3.5rem 2rem 2rem; }
+    .article section { padding: 0 0 3rem; }
+
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 300;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .section-title strong { font-weight: 700; }
+
+    .article p {
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .article p.muted { color: var(--gray); }
+    .article a { color: var(--teal); font-weight: 700; text-decoration: none; }
+    .article a:hover { text-decoration: underline; }
+
+    .article ul { margin: 0 0 1rem 1.3rem; }
+    .article ul li { margin-bottom: 0.5rem; }
+
+    /* ── Info cards ── */
+    .card {
+      background: var(--off-white);
+      border: 1px solid var(--light-gray);
+      border-radius: 10px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .card .pill {
+      display: inline-block;
+      background: var(--light-cyan);
+      color: var(--teal);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      margin-bottom: 0.7rem;
+    }
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+    .card.banned { background: var(--red-bg); border-color: var(--red-border); }
+    .card.banned .pill { background: rgba(153,27,27,0.08); color: var(--red-text); }
+    .card.postponed { background: var(--amber-bg); border-color: var(--amber-border); }
+    .card.postponed .pill { background: rgba(154,52,18,0.08); color: var(--amber-text); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .two-col .card { margin-bottom: 0; }
+
+    /* ── Callout ── */
+    .callout {
+      border-left: 4px solid var(--cyan);
+      background: var(--light-cyan);
+      border-radius: 0 8px 8px 0;
+      padding: 1.2rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .callout p { margin-bottom: 0.5rem; }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .callout.warn {
+      border-left-color: var(--amber-border);
+      background: var(--amber-bg);
+    }
+
+    /* ── Timeline ── */
+    .timeline { list-style: none; margin: 1.5rem 0 0.5rem; padding: 0; }
+    .timeline li {
+      position: relative;
+      padding: 0 0 1.6rem 2rem;
+      border-left: 2px solid var(--light-gray);
+      margin-left: 0.5rem;
+    }
+    .timeline li:last-child { border-left-color: transparent; padding-bottom: 0.2rem; }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 2px var(--cyan);
+    }
+    .timeline li.future::before { background: var(--white); box-shadow: 0 0 0 2px var(--gray); }
+    .timeline .date {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.95rem;
+      display: block;
+    }
+    .timeline .what { color: var(--gray); font-size: 0.95rem; }
+
+    /* ── Penalties table ── */
+    .table-wrap { overflow-x: auto; margin: 1rem 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      min-width: 480px;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--light-gray);
+      vertical-align: top;
+    }
+    th {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    tr:nth-child(even) td { background: var(--off-white); }
+    td .amount { font-weight: 700; color: var(--navy); white-space: nowrap; }
+
+    /* ── Checklist ── */
+    .check-list { list-style: none; margin: 0.5rem 0 1rem; }
+    .check-list li {
+      position: relative;
+      padding: 0.35rem 0 0.35rem 2rem;
+    }
+    .check-list li::before {
+      content: "\2713";
+      position: absolute;
+      left: 0;
+      top: 0.35rem;
+      width: 22px;
+      height: 22px;
+      background: var(--light-cyan);
+      color: var(--teal);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* ── Sources ── */
+    #sources { background: var(--off-white); padding: 3.5rem 2rem; }
+    #sources .section-inner { max-width: 900px; margin: 0 auto; }
+    .source-list { list-style: none; margin: 1rem 0 0; }
+    .source-list li {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--light-gray);
+      font-size: 0.95rem;
+    }
+    .source-list li:last-child { border-bottom: none; }
+    .source-list a { color: var(--teal); text-decoration: none; font-weight: 700; }
+    .source-list a:hover { text-decoration: underline; }
+    .source-list small { display: block; color: var(--gray); }
+
+    /* ── Back CTA ── */
+    .back-cta {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+      text-align: center;
+      padding: 3.5rem 2rem;
+    }
+    .back-cta h2 {
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .back-cta h2 strong { font-weight: 700; }
+    .back-cta p { color: rgba(255,255,255,0.75); margin-bottom: 1.5rem; }
+    .back-cta a.btn {
+      display: inline-block;
+      background: var(--cyan);
+      color: var(--navy);
+      padding: 0.8rem 2rem;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 4px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .back-cta a.btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,186,212,0.3);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--navy);
+      text-align: center;
+      padding: 1.5rem 2rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .two-col { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.8rem; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+      .hero { padding: 7rem 1.2rem 3rem; }
+      .hero h1 { font-size: 1.7rem; }
+      .article { padding: 2.5rem 1.2rem 1rem; }
+      #sources { padding: 2.5rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo"><a href="index.html">Vallabha<span>Systems</span></a></div>
+      <ul class="nav-links">
+        <li><a href="#who">Who It Applies To</a></li>
+        <li><a href="#now">In Force Now</a></li>
+        <li><a href="#postponed">Postponed</a></li>
+        <li><a href="#other-laws">Other Laws</a></li>
+        <li><a href="#checklist">Checklist</a></li>
+        <li><a href="index.html">Home</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="kicker">Plain-Language Guide</div>
+      <h1>What EU law expects around <strong>AI</strong> right now</h1>
+      <p>
+        The main law is the <strong>EU AI Act</strong> (Regulation 2024/1689), but it sits
+        alongside a few others &mdash; GDPR, the Digital Services Act, product liability and
+        copyright rules &mdash; that matter just as much in practice. Here's what applies today,
+        what's been postponed, and what to do about it.
+      </p>
+      <span class="updated">Current as of August 2026</span>
+    </div>
+  </header>
+
+  <main class="article">
+
+    <!-- Who it applies to -->
+    <section id="who">
+      <div class="section-label">First, the Key Distinction</div>
+      <div class="section-title">Companies <strong>vs. individuals</strong></div>
+      <p>
+        The AI Act is aimed almost entirely at <strong>organisations</strong> &mdash;
+        &ldquo;providers&rdquo; (who build or sell AI systems) and &ldquo;deployers&rdquo;
+        (who use AI in their operations). It explicitly <strong>does not apply to individuals
+        using AI for purely personal, non-professional activities</strong>. If you use a
+        chatbot to plan a holiday, no AI Act obligations fall on you.
+      </p>
+      <p>
+        The moment an individual uses AI <em>professionally</em> &mdash; a freelancer, a sole
+        trader, a consultant using AI on client work &mdash; they count as a deployer and the
+        company rules apply to them, scaled to their situation.
+      </p>
+    </section>
+
+    <!-- What applies now -->
+    <section id="now">
+      <div class="section-label">In Force Today</div>
+      <div class="section-title">What applies <strong>right now</strong> (August 2026)</div>
+
+      <div class="card banned">
+        <div class="pill">1 &middot; Banned Practices &mdash; Since Feb 2025</div>
+        <h3>Prohibited AI practices</h3>
+        <p>No one &mdash; company or individual &mdash; may build or use AI for:</p>
+        <ul>
+          <li>Social scoring by public authorities</li>
+          <li>Manipulative or deceptive techniques that cause harm</li>
+          <li>Exploiting vulnerabilities (age, disability, poverty)</li>
+          <li>Untargeted scraping of faces from the internet to build recognition databases</li>
+          <li>Emotion recognition in workplaces or schools</li>
+          <li>Biometric categorisation to infer race, religion, or sexual orientation</li>
+          <li>Real-time remote biometric identification in public spaces by police (with narrow exceptions)</li>
+        </ul>
+        <p>
+          A new ban on AI that generates non-consensual intimate imagery or child sexual abuse
+          material was recently added, with a transition period to <strong>2 December 2026</strong>.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="pill">2 &middot; AI Literacy &mdash; Since Feb 2025</div>
+        <h3>Staff must understand the AI they use</h3>
+        <p>
+          Any organisation using AI must take steps to ensure its staff have an appropriate
+          understanding of AI &mdash; its capabilities, risks, and limits. In practice: training
+          and internal guidance. The recent omnibus softened this to &ldquo;support&rdquo;
+          literacy rather than guarantee it.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="pill">3 &middot; General-Purpose AI Models &mdash; Since Aug 2025</div>
+        <h3>Rules for model builders</h3>
+        <p>
+          These hit model builders like OpenAI, Google, and Mistral: keeping technical
+          documentation, publishing training-data summaries, respecting EU copyright, and extra
+          safety obligations for the most powerful &ldquo;systemic risk&rdquo; models. Most
+          companies are <em>users</em> of these models, not providers, so this doesn't land on
+          them directly.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="pill">4 &middot; Transparency Duties &mdash; Since 2 Aug 2026</div>
+        <h3>The one most businesses feel now</h3>
+        <ul>
+          <li><strong>Chatbots</strong> must make clear the user is talking to an AI.</li>
+          <li><strong>AI-generated or manipulated images, audio, video</strong> (deepfakes) must be
+            labelled, and text published to inform the public on matters of public interest must
+            disclose it's AI-generated.</li>
+          <li><strong>AI-generated content must be marked in a machine-readable way</strong>
+            (watermarking). There's a grace period to 2 December 2026 for systems already deployed.</li>
+          <li><strong>Emotion-recognition or biometric-categorisation systems</strong> must inform
+            the people exposed to them.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Postponed -->
+    <section id="postponed">
+      <div class="section-label">Delayed by the Digital Omnibus</div>
+      <div class="section-title">What has been <strong>postponed</strong></div>
+      <p>
+        The &ldquo;high-risk&rdquo; AI rules &mdash; the heaviest part of the Act &mdash; were
+        due on 2 August 2026, but the EU's Digital Omnibus deal pushed them back:
+      </p>
+
+      <div class="two-col">
+        <div class="card postponed">
+          <div class="pill">Now 2 December 2027</div>
+          <h3>Standalone high-risk uses (Annex III)</h3>
+          <p>
+            AI in hiring, credit scoring, education admissions, insurance, law enforcement,
+            migration, critical infrastructure, and essential public services.
+          </p>
+        </div>
+        <div class="card postponed">
+          <div class="pill">Now 2 August 2028</div>
+          <h3>AI in regulated products (Annex I)</h3>
+          <p>
+            AI embedded in medical devices, machinery, vehicles, and toys, where existing
+            product-safety regimes already apply.
+          </p>
+        </div>
+      </div>
+
+      <p>
+        When they arrive, they require risk-management systems, data governance, technical
+        documentation, logging, human oversight, accuracy and robustness testing, conformity
+        assessment and CE marking for providers. Deployers must use the system as instructed,
+        maintain human oversight, inform affected workers and people, and &mdash; for public
+        bodies and some others &mdash; run a fundamental-rights impact assessment. Sensible
+        companies in these sectors are preparing now rather than waiting.
+      </p>
+
+      <ul class="timeline">
+        <li>
+          <span class="date">February 2025</span>
+          <span class="what">Prohibitions and AI-literacy duties in force</span>
+        </li>
+        <li>
+          <span class="date">August 2025</span>
+          <span class="what">General-purpose AI model rules in force</span>
+        </li>
+        <li>
+          <span class="date">2 August 2026</span>
+          <span class="what">Transparency duties in force (chatbot disclosure, deepfake labelling)</span>
+        </li>
+        <li class="future">
+          <span class="date">2 December 2026</span>
+          <span class="what">Watermarking grace period ends; new NCII/CSAM ban fully applies</span>
+        </li>
+        <li class="future">
+          <span class="date">2 December 2027</span>
+          <span class="what">High-risk rules for standalone uses (Annex III) apply</span>
+        </li>
+        <li class="future">
+          <span class="date">2 August 2028</span>
+          <span class="what">High-risk rules for AI in regulated products (Annex I) apply</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Other laws -->
+    <section id="other-laws">
+      <div class="section-label">Beyond the AI Act</div>
+      <div class="section-title">Other EU laws that apply <strong>regardless</strong></div>
+
+      <div class="card">
+        <h3>GDPR</h3>
+        <p>
+          Still the most enforced law in practice. Any AI processing personal data needs a lawful
+          basis, transparency, data minimisation, and a DPIA for risky uses. Article 22 restricts
+          fully automated decisions with significant effects on people &mdash; individuals have
+          the right to know about, and challenge, such decisions.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Digital Services Act</h3>
+        <p>
+          Platforms must manage risks from recommender systems and generative content.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Product Liability Directive (revised 2024)</h3>
+        <p>
+          Software and AI are now &ldquo;products&rdquo;: a company can be liable for harm caused
+          by defective AI, with an easier burden of proof for claimants.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Copyright</h3>
+        <p>
+          Training on and reproducing copyrighted material remains subject to the DSM Copyright
+          Directive; rights-holders can opt out of text-and-data mining.
+        </p>
+      </div>
+    </section>
+
+    <!-- Penalties -->
+    <section id="penalties">
+      <div class="section-label">Enforcement</div>
+      <div class="section-title">The <strong>penalties</strong></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Breach</th>
+              <th>Maximum Fine</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Banned AI practices</td>
+              <td><span class="amount">&euro;35 million</span> or 7% of global turnover</td>
+            </tr>
+            <tr>
+              <td>Most other breaches of the Act</td>
+              <td><span class="amount">&euro;15 million</span> or 3% of global turnover</td>
+            </tr>
+            <tr>
+              <td>Supplying misleading information to authorities</td>
+              <td><span class="amount">&euro;7.5 million</span> or 1% of global turnover</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Lower caps apply for SMEs and start-ups.</p>
+    </section>
+
+    <!-- Checklist -->
+    <section id="checklist">
+      <div class="section-label">Getting Practical</div>
+      <div class="section-title">A practical <strong>checklist</strong></div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="pill">For a Company</div>
+          <ul class="check-list">
+            <li>Inventory every AI system you build or use</li>
+            <li>Check none falls under the prohibitions</li>
+            <li>Classify each system: high-risk, transparency-only, or minimal</li>
+            <li>Run staff AI-literacy training</li>
+            <li>Label AI-generated content and disclose chatbots</li>
+            <li>Keep GDPR paperwork (DPIAs, lawful basis) in order</li>
+            <li>Start high-risk readiness if you touch HR, credit, insurance, education, or public services</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="pill">For an Individual</div>
+          <ul class="check-list">
+            <li>Personal use carries no AI Act duties</li>
+            <li>You're still bound by the prohibitions &mdash; no deepfakes to harass anyone</li>
+            <li>Copyright and GDPR apply if you process others' data</li>
+            <li>Ordinary criminal and civil law still applies</li>
+            <li>Using AI in your work? Treat yourself as a small deployer</li>
+            <li>Disclose AI use where required and label generated content</li>
+            <li>Keep a human in the loop on decisions that affect other people</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <p>
+          <strong>Not legal advice.</strong> This guide is for general information only.
+          For a specific situation &mdash; especially anything in a high-risk sector &mdash;
+          confirm with a legal adviser, since the omnibus text is still going through formal
+          adoption and details may shift.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sources -->
+  <section id="sources">
+    <div class="section-inner">
+      <div class="section-label">Further Reading</div>
+      <div class="section-title">Sources</div>
+      <ul class="source-list">
+        <li>
+          <a href="https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/" target="_blank" rel="noopener">
+            EU AI Act Omnibus Agreement: Postponed High-Risk Deadlines and Other Key Changes &rarr;
+          </a>
+          <small>Gibson Dunn</small>
+        </li>
+        <li>
+          <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-high-risk-deadline-omnibus-20260/" target="_blank" rel="noopener">
+            EU AI Act's High-Risk Deadline: Deferred, Not Cancelled &rarr;
+          </a>
+          <small>Cloud Security Alliance</small>
+        </li>
+        <li>
+          <a href="https://knowledge.dlapiper.com/dlapiperknowledge/globalemploymentlatestdevelopments/2026/The-Digital-AI-Omnibus-Proposed-deferral-of-high-risk-AI-obligations-under-the-AI-Act" target="_blank" rel="noopener">
+            The Digital AI Omnibus: Proposed deferral of high-risk AI obligations &rarr;
+          </a>
+          <small>DLA Piper</small>
+        </li>
+        <li>
+          <a href="https://www.pinsentmasons.com/out-law/news/rules-high-risk-ai-delayed-under-eu-omnibus-deal" target="_blank" rel="noopener">
+            Rules on 'high-risk' AI to be delayed under EU 'omnibus' deal &rarr;
+          </a>
+          <small>Pinsent Masons</small>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Back CTA -->
+  <section class="back-cta">
+    <h2>Questions about <strong>AI compliance</strong>?</h2>
+    <p>Vallabha Systems helps organisations build practical, production-grade AI systems.</p>
+    <a class="btn" href="index.html#contact">Get in Touch</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 Vallabha Systems Limited. All rights reserved. &nbsp;|&nbsp; VAT: IE3750577QH
+  </footer>
+
+</body>
+</html>
