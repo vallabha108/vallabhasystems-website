@@ -31,3 +31,4 @@ xdg-open index.html   # Linux
 
 - AI Training Platform: `vallabha-vle-279547470537.us-central1.run.app`
 - Ph.D. Thesis: `nrcf-ph-d-thsis-v1.vercel.app`
+- AI Consultancy site: `consultancy.vallabhasystems.com` (separate repo `vallabha108/vallabhasystems-consultancy`, local copy in `../vallabhasystems_consultancy`)
