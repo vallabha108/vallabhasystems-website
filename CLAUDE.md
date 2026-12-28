@@ -29,6 +29,7 @@ xdg-open index.html   # Linux
 
 ## External Links
 
-- AI Training Platform: `p2p.vallabhasystems.com`
+- AI Engineering Enablement training: `p2p.vallabhasystems.com`
+- Quantum Computing training: `qubits.vallabhasystems.com` (`quantum.vallabhasystems.com` redirects there)
 - Ph.D. Thesis: `nrcf-ph-d-thsis-v1.vercel.app`
 - AI Consultancy site: `consultancy.vallabhasystems.com` (separate repo `vallabha108/vallabhasystems-consultancy`, local copy in `../vallabhasystems_consultancy`)
